@@ -131,6 +131,9 @@ mkfs/mkfs: mkfs/mkfs.c $K/fs.h $K/param.h
 
 UPROGS=\
 	$U/_cat\
+    $U/_pgtbl\
+	$U/_vmstattest\
+	$U/_uthreadtest\
 	$U/_echo\
 	$U/_forktest\
 	$U/_grep\
@@ -202,3 +205,5 @@ check-qemu-version:
 .PHONY: fmt
 fmt:
 	clang-format -i $(wildcard kernel/*.[ch] user/*.[ch] mkfs/*.c)
+$U/_uthreadtest: $U/uthreadtest.o $U/uthread.o $U/uthread_switch.o $(ULIB)
+	$(LD) $(LDFLAGS) -T $U/user.ld -o $@ $^

@@ -25,6 +25,9 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
+int vmprint(void);
+struct vmstat;
+int vmstat(struct vmstat *st);
 
 // ulib.c
 int stat(const char *, struct stat *);
